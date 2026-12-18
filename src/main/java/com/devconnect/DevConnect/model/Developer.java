@@ -85,11 +85,13 @@ public class Developer {
             cascade = CascadeType.ALL,
             fetch = FetchType.LAZY
     )
+    @JsonIgnore
     private List<ProjectMember> joinedProjects = new ArrayList<>();
 
     @PrePersist
     protected void onCreate() {
         createdAt = LocalDateTime.now();
+        updatedAt = createdAt;
     }
 
     @PreUpdate
@@ -145,10 +147,13 @@ public class Developer {
         return skills;
     }
 
-    // Is this method safe?
     public void setSkills(List<Skill> skills) {
-        if (skills == null) {
-            this.skills = skills;
+        if (this.skills == null) {
+            this.skills = new ArrayList<>();
+        }
+        this.skills.clear();
+        if (skills != null) {
+            this.skills.addAll(skills);
         }
     }
 

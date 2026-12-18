@@ -40,6 +40,12 @@ public class ProjectMember {
 
     public ProjectMember() {}
 
+    public ProjectMember(Developer developer, Project project, ProjectMemberRole role) {
+        this.developer = developer;
+        this.project = project;
+        this.role = role;
+    }
+
     public Long getId() {
         return id;
     }
